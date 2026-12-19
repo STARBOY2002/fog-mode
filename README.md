@@ -1,6 +1,6 @@
 # Fog Mode
 
-Fog Mode is an uncertainty-aware planner for winter train connections. A traveler enters train times, transfer time, a reported delay, uncertainty around that report, and how old the update is. The app explains the resulting connection estimate and warns when the update is aging or stale.
+Fog Mode is an uncertainty-aware planner for winter train connections. A traveler enters train times, transfer time, a reported delay, uncertainty around that report, and how old the update is. The app explains the resulting connection estimate and warns when the update is aging or stale. An optional next departure shows the remaining transfer buffer under the same delay scenario.
 
 Fog Mode does not claim to provide live Indian Railways data. It uses traveler-entered updates and clearly labeled scenarios; its estimate is a planning aid, not a guarantee.
 
@@ -14,6 +14,8 @@ Fog Mode does not claim to provide live Indian Railways data. It uses traveler-e
 The AWS Free plan lists Lambda and API Gateway as supported services. Account eligibility, plan limits, usage, and credit terms still apply. Do not upgrade the account or enable paid-only services for this project. Check the account plan and billing page before deploying.
 
 ## Run locally
+
+Winter Hacks explicitly accepts AWS SAM CLI running locally. Show the SAM API and the working application in the demo. No AWS account is needed for this route.
 
 Prerequisites: Python 3.13, AWS SAM CLI, Docker Desktop with WSL 2, and Git.
 
@@ -46,7 +48,7 @@ Never commit AWS credentials, access keys, or account-specific secrets. Keep the
 ## Winter Hacks submission checklist
 
 - Build and commit only work created during the event window. Keep the Git history consistent with the actual work dates.
-- Use an AWS service in the working project and show it in the demo.
+- Use an AWS service or AWS open-source tool in the working project and show it in the demo.
 - Publish a public repository, write a short explanation of the problem, build, and AWS services, and upload a public or unlisted YouTube demo under three minutes.
 - Disclose the AI coding tools used in the write-up and credit any other code, data, or assets with their licenses.
 - Submit through the Winter Hacks submission form before its displayed deadline. The deadline is strict.
