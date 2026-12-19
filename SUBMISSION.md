@@ -10,6 +10,8 @@ Fog Mode lets a passenger enter the two train times, walking time, reported dela
 
 I added a searchable rail atlas with regional corridors and a station directory. A traveler can save favorite corridors, select a transfer station and enter the times from their ticket. The planner also includes a platform checklist, a copyable summary and a calendar reminder. The atlas is a curated planning guide, and actual stops vary by train.
 
+The interface includes a language selector for Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam and Punjabi alongside English. The choice is saved on the device. The bundled translations are machine-assisted and need native-speaker review.
+
 ## How the calculation works
 
 The Python handler compares the transfer buffer with a bounded, uniform delay range. The percentage describes the share of that assumed range in which the transfer fits. It is not a measured probability from railway data. Older updates trigger a reminder to confirm the information. The app does not fetch live trains or guarantee a connection.

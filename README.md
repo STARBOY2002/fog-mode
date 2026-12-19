@@ -53,6 +53,8 @@ Run `python dev_server.py` and open `http://127.0.0.1:3000` for a Python develop
 
 ## Calculation and limits
 
+Run the planner's automated tests from the project directory with `python -m unittest discover -s tests -v`.
+
 The percentage is the share of an assumed uniform delay range that fits the transfer. It is not calibrated against railway data. Updates and alternate departures are entered by the traveler. Confirm the actual service and platform with the railway. The saved journey stays in browser storage on the current device.
 
 ## Winter Hacks submission
