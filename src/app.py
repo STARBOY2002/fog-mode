@@ -50,6 +50,19 @@ def calculate_risk(payload: dict) -> dict:
     expected_buffer = scheduled_gap - transfer - delay
     worst_case_buffer = scheduled_gap - transfer - high_delay
 
+    alternative = None
+    alternative_time = payload.get("alternativeTime")
+    if alternative_time:
+        alternative_gap = (_minutes_after_midnight(alternative_time) - arrival) % (24 * 60)
+        if not scheduled_gap < alternative_gap <= 12 * 60:
+            raise ValueError("The alternative must leave after the connection and within 12 hours of arrival")
+        alternative = {
+            "departureTime": alternative_time,
+            "scheduledGapMinutes": alternative_gap,
+            "bufferAtReportedDelayMinutes": round(alternative_gap - transfer - delay),
+            "worstCaseBufferMinutes": round(alternative_gap - transfer - high_delay),
+        }
+
     if probability >= 0.85 and worst_case_buffer >= 10:
         status = "comfortable"
         headline = "Your connection has room to absorb a delay."
@@ -85,6 +98,7 @@ def calculate_risk(payload: dict) -> dict:
         "delayRangeMinutes": [round(low_delay), round(high_delay)],
         "freshness": freshness,
         "freshnessText": freshness_text,
+        "alternative": alternative,
         "method": "Uniform scenario range around the reported delay; this is not a live train prediction.",
     }
 
