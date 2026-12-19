@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10232b" />
+    <meta name="description" content="A clear, uncertainty-aware planner for winter train connections." />
+    <title>Fog Mode — Make the connection with confidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Fog Mode home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>fog<span class="brand-light">mode</span></span>
+        </a>
+        <div class="top-meta"><span class="live-dot"></span> Winter travel planner <span class="meta-divider">·</span> India</div>
+        <a class="top-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-icon">✳</span> WINTER CONNECTION PLANNER</div>
+            <h1>Make the<br /><em>connection</em><br />with confidence.</h1>
+            <p>Fog can turn a comfortable transfer into a close call. See your real buffer, test delay scenarios, and know what the estimate can’t tell you.</p>
+            <div class="hero-foot"><span class="hero-rule"></span><span>Built for the uncertainty between two trains.</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-sun"></div>
+            <div class="art-horizon"></div>
+            <div class="rail-line"></div>
+            <div class="rail-dot dot-a"><span>A</span></div><div class="rail-dot dot-b"><span>B</span></div>
+            <div class="art-label label-a">ARRIVAL</div><div class="art-label label-b">CONNECTION</div>
+            <div class="art-caption">one journey<br />two possibilities</div>
+          </div>
+        </section>
+
+        <section class="planner" aria-labelledby="planner-title">
+          <div class="planner-heading">
+            <div><div class="section-kicker">YOUR JOURNEY</div><h2 id="planner-title">Check a connection</h2></div>
+            <button class="text-button" type="button" id="example-button">Load example <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <form id="risk-form" novalidate>
+            <div class="form-grid">
+              <label class="field"><span>First train arrives</span><span class="input-wrap"><input name="arrivalTime" type="time" value="18:15" required /><span class="input-icon">◷</span></span></label>
+              <label class="field"><span>Connecting train leaves</span><span class="input-wrap"><input name="departureTime" type="time" value="18:55" required /><span class="input-icon">◷</span></span></label>
+              <label class="field"><span>Transfer time needed</span><span class="input-wrap"><input name="transferMinutes" type="number" min="0" max="180" value="12" required /><span class="unit">MIN</span></span></label>
+              <label class="field"><span>Reported delay</span><span class="input-wrap"><input name="reportedDelayMinutes" type="number" min="0" max="360" value="18" required /><span class="unit">MIN</span></span></label>
+              <label class="field"><span>Delay uncertainty <small>How much could the update be off?</small></span><span class="input-wrap"><input name="uncertaintyMinutes" type="number" min="0" max="180" value="12" required /><span class="unit">± MIN</span></span></label>
+              <label class="field"><span>Update received <small>Minutes since this delay was reported</small></span><span class="input-wrap"><input name="updateAgeMinutes" type="number" min="0" max="10080" value="8" required /><span class="unit">MIN AGO</span></span></label>
+            </div>
+            <div class="form-bottom">
+              <p><span class="info-icon">i</span> Use a railway update you trust. Fog Mode will show when it may be too old to rely on.</p>
+              <button class="analyze-button" type="submit"><span>Analyze my connection</span><span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <div class="form-error" id="form-error" role="alert" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="results" id="results" aria-live="polite" hidden>
+          <div class="result-main">
+            <div class="result-top"><div class="section-kicker">SCENARIO READOUT</div><span id="status-pill" class="status-pill">—</span></div>
+            <div class="result-layout">
+              <div class="chance-block"><div class="chance-number"><span id="chance-value">—</span><span>%</span></div><div class="chance-label">estimated chance<br />of making it</div></div>
+              <div class="result-copy"><h2 id="result-headline">—</h2><p id="result-summary">—</p><div class="freshness-line"><span class="freshness-dot"></span><span id="freshness-text">—</span></div></div>
+            </div>
+            <div class="scale" aria-label="Connection estimate scale"><span class="scale-fill" id="scale-fill"></span></div>
+            <div class="scale-labels"><span>LOW CHANCE</span><span>HIGH CHANCE</span></div>
+          </div>
+          <aside class="result-side">
+            <div class="side-kicker">WHY THIS RESULT</div>
+            <div class="metric"><span>Scheduled gap</span><strong><b id="gap-value">—</b> min</strong></div>
+            <div class="metric"><span>Platform transfer</span><strong><b id="transfer-value">—</b> min</strong></div>
+            <div class="metric"><span>Delay you can absorb</span><strong><b id="tolerance-value">—</b> min</strong></div>
+            <div class="metric metric-buffer"><span>Buffer at reported delay</span><strong><b id="buffer-value">—</b> min</strong></div>
+            <p class="method-note" id="method-note">—</p>
+          </aside>
+        </section>
+
+        <section class="how" id="how-it-works">
+          <div><div class="section-kicker">SIMPLE, TRANSPARENT, HONEST</div><h2>Know what the<br /><em>numbers mean.</em></h2></div>
+          <div class="how-steps">
+            <article><span class="step-no">01</span><div><h3>Start with your buffer</h3><p>Departure time minus arrival time minus your platform transfer. That’s the most delay you can absorb.</p></div></article>
+            <article><span class="step-no">02</span><div><h3>Allow for uncertainty</h3><p>We show how the connection changes across a delay range, instead of treating one update as certain.</p></div></article>
+            <article><span class="step-no">03</span><div><h3>Check how fresh it is</h3><p>A stale update can’t support a confident estimate. Fog Mode tells you when to check again.</p></div></article>
+          </div>
+        </section>
+      </main>
+
+      <footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>fog<span class="brand-light">mode</span></span></a><p>Clear thinking for foggy journeys.</p><span class="footer-note">Scenario estimate · Not live train tracking</span></footer>
+    </div>
+  </body>
+</html>

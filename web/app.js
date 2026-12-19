@@ -1,0 +1,64 @@
+const API_URL = window.FOG_MODE_API_URL;
+const form = document.querySelector("#risk-form");
+const errorBox = document.querySelector("#form-error");
+const resultPanel = document.querySelector("#results");
+
+document.querySelector("#example-button").addEventListener("click", () => {
+  form.elements.arrivalTime.value = "18:15";
+  form.elements.departureTime.value = "18:55";
+  form.elements.transferMinutes.value = "12";
+  form.elements.reportedDelayMinutes.value = "18";
+  form.elements.uncertaintyMinutes.value = "12";
+  form.elements.updateAgeMinutes.value = "8";
+  errorBox.hidden = true;
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  errorBox.hidden = true;
+  const values = Object.fromEntries(new FormData(form).entries());
+  for (const key of ["transferMinutes", "reportedDelayMinutes", "uncertaintyMinutes", "updateAgeMinutes"]) {
+    values[key] = Number(values[key]);
+  }
+
+  document.body.classList.add("is-loading");
+  const buttonText = form.querySelector(".analyze-button span:first-child");
+  buttonText.textContent = "Checking your scenario…";
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "The scenario could not be analyzed.");
+    renderResult(data);
+  } catch (error) {
+    errorBox.textContent = error.message.includes("Failed to fetch")
+      ? "Fog Mode could not reach its AWS API. Check the API URL and make sure the service is running."
+      : error.message;
+    errorBox.hidden = false;
+  } finally {
+    document.body.classList.remove("is-loading");
+    buttonText.textContent = "Analyze my connection";
+  }
+});
+
+function renderResult(data) {
+  const labels = { comfortable: "Comfortable", tight: "Tight", "at-risk": "At risk", unlikely: "Unlikely" };
+  document.querySelector("#status-pill").textContent = labels[data.status] || "Review";
+  document.querySelector("#chance-value").textContent = data.chancePercent;
+  document.querySelector("#result-headline").textContent = data.headline;
+  document.querySelector("#result-summary").textContent = `The transfer allows ${data.delayToleranceMinutes} minutes of delay. Your scenario ranges from ${data.delayRangeMinutes[0]} to ${data.delayRangeMinutes[1]} minutes; the expected remaining buffer is ${data.expectedBufferMinutes} minutes.`;
+  document.querySelector("#freshness-text").textContent = data.freshnessText;
+  document.querySelector("#gap-value").textContent = data.scheduledGapMinutes;
+  document.querySelector("#transfer-value").textContent = data.transferMinutes;
+  document.querySelector("#tolerance-value").textContent = data.delayToleranceMinutes;
+  document.querySelector("#buffer-value").textContent = data.expectedBufferMinutes;
+  document.querySelector("#method-note").textContent = data.method;
+  document.querySelector("#scale-fill").style.width = `${data.chancePercent}%`;
+  const dot = document.querySelector(".freshness-dot");
+  dot.style.background = data.freshness === "fresh" ? "#a5ce81" : data.freshness === "aging" ? "#edbb6d" : "#e0826e";
+  resultPanel.hidden = false;
+  resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
