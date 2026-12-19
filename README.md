@@ -29,7 +29,7 @@ Open `http://127.0.0.1:8080`. SAM uses Docker to run the Python Lambda locally. 
 docker compose up --build
 ```
 
-Open `http://127.0.0.1:3000`. Stop the preview with `Ctrl+C` before starting SAM, since both use port 3000. This preview runs the Python handler in a container. Use the SAM route above to demonstrate AWS SAM and API Gateway emulation.
+Open `http://127.0.0.1:3001`. Docker maps host port 3001 to the container's port 3000. This preview runs the Python handler in a container. Use the SAM route above to demonstrate AWS SAM and API Gateway emulation. Stop the preview with `docker compose down`.
 
 ## Other previews
 
