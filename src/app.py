@@ -88,6 +88,15 @@ def calculate_risk(payload: dict) -> dict:
         freshness = "stale"
         freshness_text = "Update is stale; do not rely on this estimate without a fresh check."
 
+    if freshness == "stale":
+        next_action = "Get a fresh arrival update from the railway or station before choosing a connection."
+    elif status in ("at-risk", "unlikely"):
+        next_action = "Check the next departure and confirm its availability before changing your plan."
+    elif status == "tight" or freshness == "aging":
+        next_action = "Confirm the arrival platform and refresh the delay update before transferring."
+    else:
+        next_action = "Keep the connection in your plan and check for updates before arrival."
+
     return {
         "status": status,
         "headline": headline,
@@ -100,6 +109,12 @@ def calculate_risk(payload: dict) -> dict:
         "delayRangeMinutes": [round(low_delay), round(high_delay)],
         "freshness": freshness,
         "freshnessText": freshness_text,
+        "nextAction": next_action,
+        "scenarios": [
+            {"label": "Reported delay", "bufferMinutes": round(expected_buffer)},
+            {"label": "Extra 5 min to change platforms", "bufferMinutes": round(expected_buffer - 5)},
+            {"label": "Delay grows by 10 min", "bufferMinutes": round(expected_buffer - 10)},
+        ],
         "alternative": alternative,
         "method": "Uniform scenario range around the reported delay; this is not a live train prediction.",
     }
