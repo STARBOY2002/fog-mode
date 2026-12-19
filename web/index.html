@@ -11,6 +11,7 @@
     <script src="config.js" defer></script>
     <script src="preview.js" defer></script>
     <script src="rail-data.js" defer></script>
+    <script src="rail-photos.js" defer></script>
     <script src="app.js" defer></script>
     <script src="explorer.js" defer></script>
   </head>
@@ -58,6 +59,11 @@
             <label>Search stations <input id="station-search" type="search" placeholder="Station name, code or state" /></label>
             <div id="station-list" class="station-grid"></div>
             <button type="button" class="atlas-more" id="more-stations">Show more stations</button>
+          </details>
+          <details class="station-directory" id="route-photo-credits">
+            <summary>Route photo credits and licenses</summary>
+            <p class="atlas-note">Photos show the labeled station along the example corridor. Images are resized and cropped for display.</p>
+            <ul id="photo-credit-list"></ul>
           </details>
         </section>
 

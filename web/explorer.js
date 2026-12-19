@@ -22,7 +22,6 @@ function makeElement(tag, text, className) {
   return element;
 }
 function stationLabel(code) { return railStations[code][0] + " (" + code + ")"; }
-const stationPhotos = {HWH:"howrah-platform.jpg", PNBE:"patna.jpg", KGM:"kathgodam.jpg", CSMT:"mumbai.jpg", MAS:"chennai.jpg", NZM:"station-train.jpg"};
 function chooseStation(code, corridor) {
   stationInput.value = stationLabel(code);
   form.elements.arrivalTime.value = "";
@@ -66,21 +65,16 @@ function renderRoutes() {
       renderRoutes();
     });
     top.append(star);
-    const photoCode = route.codes.find(code => stationPhotos[code]);
-    if (photoCode) {
-      const photo = makeElement("figure", undefined, "route-photo");
-      const image = makeElement("img");
-      image.src = "assets/" + stationPhotos[photoCode];
-      image.alt = "";
-      image.loading = "lazy";
-      photo.append(image, makeElement("figcaption", stationLabel(photoCode)));
-      card.append(photo);
-    } else {
-      const diagram = makeElement("div", undefined, "route-diagram");
-      diagram.setAttribute("aria-hidden", "true");
-      for (const code of route.codes) diagram.append(makeElement("span", code));
-      card.append(diagram);
-    }
+    const photoCode = [...route.codes].reverse().find(code => railPhotos[code]);
+    const photoData = railPhotos[photoCode || "NDLS"];
+    const photo = makeElement("figure", undefined, "route-photo");
+    const image = makeElement("img");
+    image.src = "assets/" + photoData[0];
+    image.alt = "";
+    image.loading = "lazy";
+    const caption = makeElement("figcaption", (photoCode ? stationLabel(photoCode) : "Illustrative photo · New Delhi"));
+    photo.append(image, caption);
+    card.append(photo);
     card.append(top, makeElement("h3", route.name), makeElement("p", route.codes.join(" → "), "route-codes"));
     const label = makeElement("label", "Plan at ");
     const select = makeElement("select");
@@ -142,3 +136,13 @@ document.querySelector("#reset-checklist").addEventListener("click", () => {
 });
 renderRoutes();
 renderStations();
+const credits = document.querySelector("#photo-credit-list");
+for (const [code, photo] of Object.entries(railPhotos)) {
+  const item = makeElement("li", stationLabel(code) + " · ");
+  const source = makeElement("a", photo[2]);
+  source.href = photoSource(photo);
+  const license = makeElement("a", photo[3] === "publicdomain/zero/1.0" ? "CC0 1.0" : "CC " + photo[3].replace("/", " ").toUpperCase());
+  license.href = photoLicense(photo);
+  item.append(source, " · ", license);
+  credits.append(item);
+}

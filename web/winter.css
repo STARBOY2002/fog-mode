@@ -62,12 +62,12 @@ body{background:radial-gradient(ellipse at 92% 8%,#c9dfe3 0,transparent 38%),rad
 .route-card-top{display:flex;align-items:center;justify-content:space-between}
 .route-star{border:0;background:transparent;color:#966026;font-size:24px;cursor:pointer;line-height:1}
 .route-card h3{font-size:21px;letter-spacing:-.035em;margin:0}.route-codes{font:600 12px/1.6 "Segoe UI",Arial,sans-serif;color:#48706e;margin:0;overflow-wrap:anywhere}
-.route-photo{margin:0;position:relative;overflow:hidden;border-radius:8px;height:116px;background:#d7e5df}
+.route-photo{margin:0;position:relative;overflow:hidden;border-radius:8px;height:clamp(145px,13vw,195px);background:#d7e5df}
 .route-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .route-photo figcaption{position:absolute;bottom:0;left:0;padding:5px 8px;background:#203342d9;color:#fff;font-size:11px;border-radius:0 6px 0 0}
-.route-diagram{height:116px;display:flex;align-items:center;justify-content:space-around;position:relative;overflow:hidden;border-radius:8px;background:repeating-linear-gradient(120deg,#e1ebe3 0 12px,#e7eee6 12px 24px)}
-.route-diagram:before{content:"";position:absolute;left:8%;right:8%;height:3px;background:#719992;box-shadow:0 5px 0 #a1bbb1}
-.route-diagram span{position:relative;background:#fffdf7;color:#315b5b;border:1px solid #85a89e;border-radius:16px;padding:5px 7px;font-size:11px;font-weight:700}
+#photo-credit-list{columns:2;padding-left:20px;font-size:13px;line-height:1.8;color:#40575e}
+#photo-credit-list a{color:#326866}
+@media(max-width:560px){#photo-credit-list{columns:1}}
 .route-card label{display:grid;gap:5px;font-size:12px;color:#53666e}.route-card select{width:100%;min-width:0}
 .route-plan{border:0;border-radius:8px;background:#276b69;color:#fff;padding:10px;font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer}
 .atlas-more{margin-top:12px}.station-directory,.transfer-checklist{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fffdf7;margin-top:16px}
