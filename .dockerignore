@@ -1,0 +1,7 @@
+.git
+.aws-sam
+.tools
+__pycache__
+*.pyc
+*.log
+.env

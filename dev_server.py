@@ -2,6 +2,7 @@
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 
 from src.app import handler
 
@@ -30,4 +31,4 @@ class DevHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("Fog Mode is available at http://127.0.0.1:3000", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 3000), DevHandler).serve_forever()
+    ThreadingHTTPServer((os.environ.get("FOG_HOST", "127.0.0.1"), 3000), DevHandler).serve_forever()
