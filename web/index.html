@@ -13,6 +13,7 @@
     <script src="app.js" defer></script>
   </head>
   <body>
+    <div class="winter-atmosphere" aria-hidden="true"><div class="page-fog"></div><div class="page-snow"></div></div>
     <div class="shell">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="Fog Mode home">
@@ -20,7 +21,7 @@
           <span>fog<span class="brand-light">mode</span></span>
         </a>
         <div class="top-meta"><span class="live-dot"></span> Winter travel planner <span class="meta-divider">·</span> India</div>
-        <a class="top-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a>
+        <div class="header-actions"><button class="weather-toggle" id="weather-toggle" type="button" aria-pressed="true">Winter effects: on</button><a class="top-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a></div>
       </header>
 
       <main id="top">
@@ -33,7 +34,7 @@
           </div>
           <figure class="hero-art photo-hero">
             <img src="assets/station-train.jpg" alt="Passengers beside a train at Hazrat Nizamuddin station in Delhi" />
-            <div class="winter-mist" aria-hidden="true"></div><div class="snowfall" aria-hidden="true"></div>
+            <div class="winter-mist" aria-hidden="true"></div>
             <figcaption><span>FIELD NOTES · INDIA</span><strong>Winter rail journeys</strong></figcaption>
           </figure>
         </section>

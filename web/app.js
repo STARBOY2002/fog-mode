@@ -42,14 +42,20 @@ if (location.protocol === "file:") {
 }
 
 document.querySelector("#example-button").addEventListener("click", () => {
-  form.elements.arrivalTime.value = "18:15";
-  form.elements.departureTime.value = "18:55";
-  form.elements.transferMinutes.value = "12";
-  form.elements.reportedDelayMinutes.value = "18";
-  form.elements.uncertaintyMinutes.value = "12";
-  form.elements.updateAgeMinutes.value = "8";
-  form.elements.alternativeTime.value = "19:35";
-  errorBox.hidden = true;
+  fillJourney(presets.tight);
+});
+
+const weatherToggle = document.querySelector("#weather-toggle");
+function setWeatherEffects(enabled) {
+  document.body.classList.toggle("weather-off", !enabled);
+  weatherToggle.setAttribute("aria-pressed", String(enabled));
+  weatherToggle.textContent = `Winter effects: ${enabled ? "on" : "off"}`;
+}
+try { setWeatherEffects(localStorage.getItem("fog-mode-weather") !== "off"); } catch (_) { setWeatherEffects(true); }
+weatherToggle.addEventListener("click", () => {
+  const enabled = weatherToggle.getAttribute("aria-pressed") !== "true";
+  setWeatherEffects(enabled);
+  try { localStorage.setItem("fog-mode-weather", enabled ? "on" : "off"); } catch (_) { /* Optional preference. */ }
 });
 
 form.addEventListener("submit", async (event) => {
