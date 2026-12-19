@@ -10,6 +10,8 @@ After analyzing a connection, copy its summary or download a calendar reminder f
 
 Browse the curated corridors by region, station name or code. Save favorite corridors in the current browser, choose a station to open the connection planner, or search the station directory. The platform checklist is saved on this device. Corridor points are illustrative and do not represent a particular train's stops or a live timetable. Enter times from your own ticket.
 
+Every route card shows a labeled station photograph. The source, photographer and license for each image are available under Route photo credits and licenses in the atlas and in [rail-photos.js](web/rail-photos.js). The photos are resized and cropped for display.
+
 Station names and codes can be checked against the [Indian Railways station directory](https://indianrailways.gov.in/station_name.pdf).
 
 ## Run with AWS SAM and Docker
