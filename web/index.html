@@ -72,7 +72,7 @@
             <div class="result-top"><div class="section-kicker">SCENARIO READOUT</div><span id="status-pill" class="status-pill">—</span></div>
             <div class="result-layout">
               <div class="chance-block"><div class="chance-number"><span id="chance-value">—</span><span>%</span></div><div class="chance-label">estimated chance<br />of making it</div></div>
-              <div class="result-copy"><h2 id="result-headline">—</h2><p id="result-summary">—</p><div class="freshness-line"><span class="freshness-dot"></span><span id="freshness-text">—</span></div></div>
+            <div class="result-copy"><h2 id="result-headline">—</h2><p id="result-summary">—</p><div class="freshness-line"><span class="freshness-dot"></span><span id="freshness-text">—</span></div><p id="next-action"></p></div>
             </div>
             <div class="scale" aria-label="Connection estimate scale"><span class="scale-fill" id="scale-fill"></span></div>
             <div class="scale-labels"><span>LOW CHANCE</span><span>HIGH CHANCE</span></div>
@@ -86,6 +86,13 @@
             <p class="method-note" id="method-note">—</p>
             <p class="method-note" id="alternative-result" hidden></p>
           </aside>
+        </section>
+
+        <section class="planner" id="scenario-comparison" hidden aria-labelledby="comparison-title">
+          <div class="section-kicker">WHAT IF</div>
+          <h2 id="comparison-title">Compare the remaining buffer</h2>
+          <p>Negative minutes mean the transfer would take longer than the time available.</p>
+          <div id="scenario-list"></div>
         </section>
 
         <section class="how" id="how-it-works">

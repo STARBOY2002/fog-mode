@@ -52,6 +52,20 @@ function renderResult(data) {
   document.querySelector("#result-headline").textContent = data.headline;
   document.querySelector("#result-summary").textContent = `The transfer allows ${data.delayToleranceMinutes} minutes of delay. Your scenario ranges from ${data.delayRangeMinutes[0]} to ${data.delayRangeMinutes[1]} minutes; the expected remaining buffer is ${data.expectedBufferMinutes} minutes.`;
   document.querySelector("#freshness-text").textContent = data.freshnessText;
+  document.querySelector("#next-action").textContent = `Suggested next step: ${data.nextAction}`;
+  const scenarioList = document.querySelector("#scenario-list");
+  scenarioList.replaceChildren();
+  for (const scenario of data.scenarios || []) {
+    const row = document.createElement("div");
+    row.className = "metric";
+    const label = document.createElement("span");
+    label.textContent = scenario.label;
+    const value = document.createElement("strong");
+    value.textContent = `${scenario.bufferMinutes} min`;
+    row.append(label, value);
+    scenarioList.append(row);
+  }
+  document.querySelector("#scenario-comparison").hidden = !data.scenarios?.length;
   document.querySelector("#gap-value").textContent = data.scheduledGapMinutes;
   document.querySelector("#transfer-value").textContent = data.transferMinutes;
   document.querySelector("#tolerance-value").textContent = data.delayToleranceMinutes;
