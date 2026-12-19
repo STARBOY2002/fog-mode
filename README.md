@@ -1,5 +1,11 @@
 # Fog Mode
 
+## Languages
+
+Use the language selector in the header to switch between English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam and Punjabi. The choice is saved on the device when browser storage is available. The bundled translations work without a translation service during use.
+
+Translations are machine-assisted and should be reviewed by native speakers before public deployment. Station codes remain unchanged for reference. Maintainers can refresh the static catalog with `python tools/build_translations.py`, which requires internet access and sends public interface phrases to a translation endpoint.
+
 Fog Mode helps a winter rail passenger reason about a connection when the first train is delayed. Enter the scheduled times, transfer time, reported delay, uncertainty and age of the update. The app explains the buffer, compares what-if scenarios and can show a later departure.
 
 The winter effects cover the entire viewport as you scroll. Use the header toggle to turn them off. Your preference is saved on this device when browser storage is available. Reduced-motion preferences stop the weather animations.
