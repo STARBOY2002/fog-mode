@@ -8,6 +8,8 @@ As a third-year Artificial Intelligence and Data Science engineering student, I 
 
 Fog Mode lets a passenger enter the two train times, walking time, reported delay, uncertainty and the age of the update. It calculates the available buffer and explains the result. The passenger can compare an extra walk or delay, enter a later departure, and see a suggested next step. Example journeys help first-time users get started. A journey can be saved in the current browser.
 
+I added a searchable rail atlas with regional corridors and a station directory. A traveler can save favorite corridors, select a transfer station and enter the times from their ticket. The planner also includes a platform checklist, a copyable summary and a calendar reminder. The atlas is a curated planning guide, and actual stops vary by train.
+
 ## How the calculation works
 
 The Python handler compares the transfer buffer with a bounded, uniform delay range. The percentage describes the share of that assumed range in which the transfer fits. It is not a measured probability from railway data. Older updates trigger a reminder to confirm the information. The app does not fetch live trains or guarantee a connection.

@@ -6,6 +6,12 @@ The winter effects cover the entire viewport as you scroll. Use the header toggl
 
 After analyzing a connection, copy its summary or download a calendar reminder for the selected departure date. The reminder uses the calendar's local time and alerts 15 minutes before departure. The railway photo journal includes credited views from Srinagar and Howrah.
 
+## Rail atlas
+
+Browse the curated corridors by region, station name or code. Save favorite corridors in the current browser, choose a station to open the connection planner, or search the station directory. The platform checklist is saved on this device. Corridor points are illustrative and do not represent a particular train's stops or a live timetable. Enter times from your own ticket.
+
+Station names and codes can be checked against the [Indian Railways station directory](https://indianrailways.gov.in/station_name.pdf).
+
 ## Run with AWS SAM and Docker
 
 Install Python 3.13, AWS SAM CLI and Docker Desktop. On Windows, start Docker Desktop with WSL 2 available. No AWS account is needed for local SAM.
@@ -51,5 +57,7 @@ The [event rules](https://www.wemakedevs.org/aws/winter/rules) accept AWS open-s
 - [A indian Train](https://commons.wikimedia.org/wiki/File:A_indian_Train.jpg) by Itsjagbir, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Displayed with cropping. The photo remains under its original license.
 - [A DEMU passenger train at Srinagar Railway Station Platform](https://commons.wikimedia.org/wiki/File:A_DEMU_passenger_train_at_Srinagar_Railway_Station_Platform.jpg) by PP Yoonus, public domain. Displayed with cropping.
 - [Platform 6 of Howrah Junction Railway Station, India](https://commons.wikimedia.org/wiki/File:Platform_6_of_Howrah_Junction_Railway_Station,_India.jpg) by Ravi Dwivedi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Displayed with cropping. The photo remains under its original license.
+- [A passenger train on Platform 3 of Patna Junction](https://commons.wikimedia.org/wiki/File:A_passenger_train_on_Platform_3_of_Patna_Junction.jpg) and [Kathgodam Railway Station Platform](https://commons.wikimedia.org/wiki/File:Kathgodam_Railway_Station_Platform.jpg) by Ravi Dwivedi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and displayed with cropping.
+- [Mumbai CSMT railway station](https://commons.wikimedia.org/wiki/File:Mumbai_CSMT_railway_station.jpg) by Rajendra B. Aklekar and [Chennai Central Railway Station](https://commons.wikimedia.org/wiki/File:Chennai_Central_Railway_Station.jpg) by Ganesh Mohan T, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and displayed with cropping. These photos remain under their original license.
 
 OpenAI Codex assisted with planning, implementation and documentation.
