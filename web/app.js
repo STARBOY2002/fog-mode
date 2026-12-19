@@ -3,6 +3,7 @@ const form = document.querySelector("#risk-form");
 const errorBox = document.querySelector("#form-error");
 const resultPanel = document.querySelector("#results");
 const comparison = document.querySelector("#scenario-comparison");
+let latestResult = null;
 const saveStatus = document.querySelector("#save-status");
 const restoreButton = document.querySelector("#restore-journey");
 const journeyFields = ["arrivalTime", "departureTime", "transferMinutes", "reportedDelayMinutes", "uncertaintyMinutes", "updateAgeMinutes", "alternativeTime"];
@@ -94,6 +95,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 function renderResult(data) {
+  latestResult = data;
   const labels = { comfortable: "Comfortable", tight: "Tight", "at-risk": "At risk", unlikely: "Unlikely" };
   document.querySelector("#status-pill").textContent = labels[data.status] || "Review";
   document.querySelector("#chance-value").textContent = data.chancePercent;
@@ -131,3 +133,39 @@ function renderResult(data) {
   resultPanel.hidden = false;
   resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+const departureDate = document.querySelector("#departure-date");
+const toolStatus = document.querySelector("#journey-tool-status");
+const summaryFallback = document.querySelector("#summary-fallback");
+const today = new Date();
+departureDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+document.querySelector("#copy-summary").addEventListener("click", async () => {
+  if (!latestResult || comparison.hidden) return;
+  const r = latestResult;
+  const summary = `Fog Mode journey\nArrival ${form.elements.arrivalTime.value} · Connection ${form.elements.departureTime.value}\nReported delay ${form.elements.reportedDelayMinutes.value} min · Transfer ${r.transferMinutes} min\nScenario estimate ${r.chancePercent}% · Remaining buffer ${r.expectedBufferMinutes} min\n${r.nextAction}\nScenario estimate only. Confirm with the railway.`;
+  try {
+    await navigator.clipboard.writeText(summary);
+    summaryFallback.hidden = true;
+    toolStatus.textContent = "Journey summary copied.";
+  } catch (_) {
+    summaryFallback.value = summary;
+    summaryFallback.hidden = false;
+    summaryFallback.focus();
+    summaryFallback.select();
+    toolStatus.textContent = "Select and copy the summary below.";
+  }
+});
+document.querySelector("#calendar-reminder").addEventListener("click", () => {
+  if (!latestResult || comparison.hidden || !departureDate.reportValidity()) return;
+  const date = departureDate.value.replaceAll("-", "");
+  const time = form.elements.departureTime.value.replace(":", "") + "00";
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const calendar = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fog Mode//Rail planner//EN", "BEGIN:VEVENT", `UID:fog-${date}-${time}@fog-mode.local`, `DTSTAMP:${stamp}`, `DTSTART:${date}T${time}`, "SUMMARY:Train connection", "DESCRIPTION:Confirm your train and platform with the railway.", "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:Check your train connection", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const url = URL.createObjectURL(new Blob([calendar], {type:"text/calendar;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "fog-mode-connection.ics";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toolStatus.textContent = "Calendar file downloaded. Open it to add the reminder.";
+});

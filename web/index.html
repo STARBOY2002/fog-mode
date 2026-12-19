@@ -100,6 +100,13 @@
           <h2 id="comparison-title">Compare the remaining buffer</h2>
           <p>Negative minutes mean the transfer would take longer than the time available.</p>
           <div id="scenario-list"></div>
+          <div class="journey-tools">
+            <button type="button" id="copy-summary">Copy journey summary</button>
+            <label>Connecting train date <input type="date" id="departure-date" required /></label>
+            <button type="button" id="calendar-reminder">Download calendar reminder</button>
+            <span id="journey-tool-status" role="status"></span>
+            <textarea id="summary-fallback" aria-label="Journey summary to copy" readonly hidden></textarea>
+          </div>
         </section>
 
         <section class="how" id="how-it-works">
@@ -114,6 +121,15 @@
           <img src="assets/winter-train.jpg" alt="Indian Railways train stopped during winter" loading="lazy" />
           <figcaption><span class="section-kicker">ABOUT THE PHOTOGRAPHS</span><p>Station photo by <a href="https://commons.wikimedia.org/wiki/File:A_train_in_India.jpg">oatsy40</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Winter train by <a href="https://commons.wikimedia.org/wiki/File:A_indian_Train.jpg">Itsjagbir</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Displayed with cropping and visual overlays.</p></figcaption>
         </figure>
+        <section class="rail-gallery" aria-labelledby="gallery-title">
+          <div class="section-kicker">RAILWAY PHOTO JOURNAL</div>
+          <h2 id="gallery-title">Along the lines</h2>
+          <div class="gallery-grid">
+            <figure><img src="assets/srinagar-train.jpg" alt="Passenger train at Srinagar railway station" loading="lazy" /><figcaption><strong>Srinagar</strong><span>Passenger platform · <a href="https://commons.wikimedia.org/wiki/File:A_DEMU_passenger_train_at_Srinagar_Railway_Station_Platform.jpg">PP Yoonus, public domain</a></span></figcaption></figure>
+            <figure><img src="assets/howrah-platform.jpg" alt="Trains on platforms at Howrah Junction" loading="lazy" /><figcaption><strong>Howrah Junction</strong><span>Platform 6 · <a href="https://commons.wikimedia.org/wiki/File:Platform_6_of_Howrah_Junction_Railway_Station,_India.jpg">Ravi Dwivedi, CC BY-SA 4.0</a></span></figcaption></figure>
+          </div>
+          <p class="gallery-credit">Photos displayed with cropping. <a href="https://creativecommons.org/licenses/by-sa/4.0/">License for the Howrah photo</a>.</p>
+        </section>
       </main>
 
       <footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>fog<span class="brand-light">mode</span></span></a><p>Clear thinking for foggy journeys.</p><span class="footer-note">Scenario estimate · Not live train tracking</span></footer>

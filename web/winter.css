@@ -22,3 +22,24 @@ body.weather-off .page-fog,body.weather-off .page-snow{animation:none}
 .weather-toggle[aria-pressed="false"]{background:#fff;color:#536570}
 @media(max-width:560px){.header-actions{gap:9px}.weather-toggle{font-size:11px;padding:6px 8px}.top-link{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.page-fog,.page-snow{animation:none!important}.winter-atmosphere{transition:none}}
+
+/* Railway journal colors and print-inspired details. */
+:root{--ink:#203342;--ink-soft:#355362;--paper:#f4f1e8;--card:#fffdf7;--line:#d8d5c8;--lime:#f5c76b;--shadow:0 12px 32px rgba(49,55,49,.09)}
+body{background:radial-gradient(ellipse at 92% 8%,#c9dfe3 0,transparent 38%),radial-gradient(ellipse at 4% 40%,#f2dcc3 0,transparent 42%),var(--paper)}
+.brand-light,.hero h1 em,.how h2 em{color:#397b79}.brand-mark{background:#244d56}.brand-mark span{background:#f5c76b}
+.eyebrow,.section-kicker{color:#477471}.eyebrow-icon{background:#f6dfb3;color:#805320}.hero-rule{background:#c38750}
+.planner{border:1px solid #ded8c9;border-top:4px solid #c88750}.input-wrap input{background:#fffef9;border-color:#d9d5c7}
+.analyze-button{background:#276b69}.analyze-button:hover{background:#205754}.button-arrow{background:#205754;color:#ffe3a5}
+.preset-row button,.saved-row button,.weather-toggle{background:#e5efeb;border-color:#b8cec6;color:#285652}
+.preset-row button:hover,.saved-row button:hover,.weather-toggle:hover{background:#d1e4dd}
+.photo-hero{border:4px solid #fff9ec;box-shadow:0 8px 0 #d6c5a6,0 16px 32px rgba(39,54,57,.16)}
+.page-fog{opacity:.7}.page-snow{opacity:.58}
+.rail-gallery{padding:0 0 42px}.rail-gallery h2{font:600 clamp(30px,4vw,46px)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;margin:8px 0 20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.gallery-grid figure{margin:0;padding:9px 9px 14px;background:#fffdf7;border:1px solid #d9d2c2;border-radius:12px;box-shadow:var(--shadow)}
+.gallery-grid figure:nth-child(2){background:#f5e6ce}.gallery-grid img{width:100%;height:clamp(160px,23vw,275px);object-fit:cover;border-radius:7px;display:block}
+.gallery-grid figcaption{display:grid;gap:4px;padding:12px 8px 0}.gallery-grid strong{font-size:20px;color:#294650}.gallery-grid span,.gallery-credit{font-size:13px;color:#52656b}.rail-gallery a{color:#326866}
+.journey-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.journey-tools button{border:1px solid #b8cec6;background:#e5efeb;color:#285652;border-radius:8px;padding:9px 13px;font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer}
+.journey-tools label{display:flex;align-items:center;gap:8px;font-size:13px;color:#40575e}.journey-tools input,.journey-tools textarea{border:1px solid #c9d1c9;border-radius:6px;background:#fffdf7;color:#203342;padding:7px;font:inherit}
+#journey-tool-status{font-size:13px;color:#42635f}#summary-fallback{width:100%;min-height:110px}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}.journey-tools{align-items:stretch;flex-direction:column}.journey-tools label{justify-content:space-between}}
