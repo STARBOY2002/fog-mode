@@ -4,6 +4,8 @@ Fog Mode helps a winter rail passenger reason about a connection when the first 
 
 The winter effects cover the entire viewport as you scroll. Use the header toggle to turn them off. Your preference is saved on this device when browser storage is available. Reduced-motion preferences stop the weather animations.
 
+After analyzing a connection, copy its summary or download a calendar reminder for the selected departure date. The reminder uses the calendar's local time and alerts 15 minutes before departure. The railway photo journal includes credited views from Srinagar and Howrah.
+
 ## Run with AWS SAM and Docker
 
 Install Python 3.13, AWS SAM CLI and Docker Desktop. On Windows, start Docker Desktop with WSL 2 available. No AWS account is needed for local SAM.
@@ -47,5 +49,7 @@ The [event rules](https://www.wemakedevs.org/aws/winter/rules) accept AWS open-s
 
 - [A train in India](https://commons.wikimedia.org/wiki/File:A_train_in_India.jpg) by oatsy40, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Displayed with cropping and a visual overlay.
 - [A indian Train](https://commons.wikimedia.org/wiki/File:A_indian_Train.jpg) by Itsjagbir, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Displayed with cropping. The photo remains under its original license.
+- [A DEMU passenger train at Srinagar Railway Station Platform](https://commons.wikimedia.org/wiki/File:A_DEMU_passenger_train_at_Srinagar_Railway_Station_Platform.jpg) by PP Yoonus, public domain. Displayed with cropping.
+- [Platform 6 of Howrah Junction Railway Station, India](https://commons.wikimedia.org/wiki/File:Platform_6_of_Howrah_Junction_Railway_Station,_India.jpg) by Ravi Dwivedi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Displayed with cropping. The photo remains under its original license.
 
 OpenAI Codex assisted with planning, implementation and documentation.
