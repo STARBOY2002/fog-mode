@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="winter.css" />
     <script src="config.js" defer></script>
     <script src="preview.js" defer></script>
+    <script src="rail-data.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="explorer.js" defer></script>
   </head>
   <body>
     <div class="winter-atmosphere" aria-hidden="true"><div class="page-fog"></div><div class="page-snow"></div></div>
@@ -21,7 +23,7 @@
           <span>fog<span class="brand-light">mode</span></span>
         </a>
         <div class="top-meta"><span class="live-dot"></span> Winter travel planner <span class="meta-divider">·</span> India</div>
-        <div class="header-actions"><button class="weather-toggle" id="weather-toggle" type="button" aria-pressed="true">Winter effects: on</button><a class="top-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a></div>
+        <div class="header-actions"><button class="weather-toggle" id="weather-toggle" type="button" aria-pressed="true">Winter effects: on</button><a class="top-link" href="#route-explorer">Explore routes <span aria-hidden="true">↗</span></a></div>
       </header>
 
       <main id="top">
@@ -39,13 +41,36 @@
           </figure>
         </section>
 
-        <section class="planner" aria-labelledby="planner-title">
+        <section class="route-explorer" id="route-explorer" aria-labelledby="explorer-title">
+          <div class="section-kicker">INDIA RAIL ATLAS</div>
+          <div class="explorer-heading"><div><h2 id="explorer-title">Explore rail corridors</h2><p>Browse planning examples, then choose a station to check a connection.</p></div><span class="atlas-badge">Curated atlas</span></div>
+          <div class="atlas-filters">
+            <label>Search routes <input id="route-search" type="search" placeholder="Delhi, Pune, NDLS…" /></label>
+            <label>Region <select id="route-region"><option value="">All regions</option><option>North</option><option>East</option><option>West</option><option>South</option><option>Central</option></select></label>
+            <button type="button" id="favorites-filter" aria-pressed="false">★ Saved routes</button>
+          </div>
+          <p id="route-count" role="status" class="atlas-count"></p>
+          <div id="route-list" class="route-grid"></div>
+          <button type="button" class="atlas-more" id="more-routes">Show more routes</button>
+          <p class="atlas-note">Corridors show selected points for planning. Stops and services vary by train. Confirm your itinerary with Indian Railways.</p>
+          <details class="station-directory">
+            <summary>Browse the station directory</summary>
+            <label>Search stations <input id="station-search" type="search" placeholder="Station name, code or state" /></label>
+            <div id="station-list" class="station-grid"></div>
+            <button type="button" class="atlas-more" id="more-stations">Show more stations</button>
+          </details>
+        </section>
+
+        <section class="planner" id="connection-planner" aria-labelledby="planner-title">
           <div class="planner-heading">
             <div><div class="section-kicker">YOUR JOURNEY</div><h2 id="planner-title">Check a connection</h2></div>
             <button class="text-button" type="button" id="example-button">Load example <span aria-hidden="true">↗</span></button>
           </div>
 
           <form id="risk-form">
+            <label class="station-field">Transfer station <small>Optional, for your journey notes</small><input name="transferStation" id="transfer-station" list="station-options" placeholder="Search by name or code" autocomplete="off" /></label>
+            <datalist id="station-options"></datalist>
+            <p id="route-context" class="atlas-note" role="status" hidden></p>
             <div class="preset-row" aria-label="Example journeys">
               <span>Try a scenario</span>
               <button type="button" data-preset="comfortable">Easy transfer</button>
@@ -71,6 +96,13 @@
             <button type="button" id="restore-journey" disabled>Load saved journey</button>
             <span id="save-status" role="status"></span>
           </div>
+          <details class="transfer-checklist"><summary>Platform transfer checklist</summary><p>Mark these off as you confirm your connection.</p>
+            <label><input type="checkbox" data-checklist="arrival" /> Confirm the arrival platform</label>
+            <label><input type="checkbox" data-checklist="departure" /> Confirm the departure platform</label>
+            <label><input type="checkbox" data-checklist="walk" /> Allow time for the platform change</label>
+            <label><input type="checkbox" data-checklist="fallback" /> Check the next available train</label>
+            <button type="button" id="reset-checklist">Reset checklist</button>
+          </details>
           <div class="form-error" id="form-error" role="alert" aria-live="polite" hidden></div>
         </section>
 
@@ -127,6 +159,10 @@
           <div class="gallery-grid">
             <figure><img src="assets/srinagar-train.jpg" alt="Passenger train at Srinagar railway station" loading="lazy" /><figcaption><strong>Srinagar</strong><span>Passenger platform · <a href="https://commons.wikimedia.org/wiki/File:A_DEMU_passenger_train_at_Srinagar_Railway_Station_Platform.jpg">PP Yoonus, public domain</a></span></figcaption></figure>
             <figure><img src="assets/howrah-platform.jpg" alt="Trains on platforms at Howrah Junction" loading="lazy" /><figcaption><strong>Howrah Junction</strong><span>Platform 6 · <a href="https://commons.wikimedia.org/wiki/File:Platform_6_of_Howrah_Junction_Railway_Station,_India.jpg">Ravi Dwivedi, CC BY-SA 4.0</a></span></figcaption></figure>
+            <figure><img src="assets/patna.jpg" alt="Passenger train on platform 3 at Patna Junction" loading="lazy" /><figcaption><strong>Patna Junction</strong><span>Platform 3 · <a href="https://commons.wikimedia.org/wiki/File:A_passenger_train_on_Platform_3_of_Patna_Junction.jpg">Ravi Dwivedi, CC BY-SA 4.0</a></span></figcaption></figure>
+            <figure><img src="assets/kathgodam.jpg" alt="Platforms 2 and 3 at Kathgodam railway station" loading="lazy" /><figcaption><strong>Kathgodam</strong><span>Uttarakhand · <a href="https://commons.wikimedia.org/wiki/File:Kathgodam_Railway_Station_Platform.jpg">Ravi Dwivedi, CC BY-SA 4.0</a></span></figcaption></figure>
+            <figure><img src="assets/mumbai.jpg" alt="Chhatrapati Shivaji Maharaj Terminus in Mumbai" loading="lazy" /><figcaption><strong>Mumbai CSMT</strong><span>Maharashtra · <a href="https://commons.wikimedia.org/wiki/File:Mumbai_CSMT_railway_station.jpg">Rajendra B. Aklekar, CC BY-SA 4.0</a></span></figcaption></figure>
+            <figure><img src="assets/chennai.jpg" alt="Chennai Central railway station" loading="lazy" /><figcaption><strong>Chennai Central</strong><span>Tamil Nadu · <a href="https://commons.wikimedia.org/wiki/File:Chennai_Central_Railway_Station.jpg">Ganesh Mohan T, CC BY-SA 4.0</a></span></figcaption></figure>
           </div>
           <p class="gallery-credit">Photos displayed with cropping. <a href="https://creativecommons.org/licenses/by-sa/4.0/">License for the Howrah photo</a>.</p>
         </section>

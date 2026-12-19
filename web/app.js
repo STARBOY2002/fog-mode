@@ -6,7 +6,7 @@ const comparison = document.querySelector("#scenario-comparison");
 let latestResult = null;
 const saveStatus = document.querySelector("#save-status");
 const restoreButton = document.querySelector("#restore-journey");
-const journeyFields = ["arrivalTime", "departureTime", "transferMinutes", "reportedDelayMinutes", "uncertaintyMinutes", "updateAgeMinutes", "alternativeTime"];
+const journeyFields = ["arrivalTime", "departureTime", "transferMinutes", "reportedDelayMinutes", "uncertaintyMinutes", "updateAgeMinutes", "alternativeTime", "transferStation"];
 const presets = {
   comfortable: ["18:15", "19:20", "12", "10", "5", "8", "20:00"],
   tight: ["18:15", "18:55", "12", "18", "12", "8", "19:35"],
@@ -17,6 +17,7 @@ function fillJourney(values) {
   resultPanel.hidden = true;
   comparison.hidden = true;
   errorBox.hidden = true;
+  document.querySelector("#route-context").hidden = true;
 }
 document.querySelectorAll("[data-preset]").forEach(button => {
   button.addEventListener("click", () => fillJourney(presets[button.dataset.preset]));
@@ -142,7 +143,8 @@ departureDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).pad
 document.querySelector("#copy-summary").addEventListener("click", async () => {
   if (!latestResult || comparison.hidden) return;
   const r = latestResult;
-  const summary = `Fog Mode journey\nArrival ${form.elements.arrivalTime.value} · Connection ${form.elements.departureTime.value}\nReported delay ${form.elements.reportedDelayMinutes.value} min · Transfer ${r.transferMinutes} min\nScenario estimate ${r.chancePercent}% · Remaining buffer ${r.expectedBufferMinutes} min\n${r.nextAction}\nScenario estimate only. Confirm with the railway.`;
+  const station = form.elements.transferStation.value.trim();
+  const summary = `Fog Mode journey\n${station ? station + " · " : ""}Arrival ${form.elements.arrivalTime.value} · Connection ${form.elements.departureTime.value}\nReported delay ${form.elements.reportedDelayMinutes.value} min · Transfer ${r.transferMinutes} min\nScenario estimate ${r.chancePercent}% · Remaining buffer ${r.expectedBufferMinutes} min\n${r.nextAction}\nScenario estimate only. Confirm with the railway.`;
   try {
     await navigator.clipboard.writeText(summary);
     summaryFallback.hidden = true;
