@@ -57,6 +57,7 @@
               <label class="field"><span>Reported delay</span><span class="input-wrap"><input name="reportedDelayMinutes" type="number" min="0" max="360" value="18" required /><span class="unit">MIN</span></span></label>
               <label class="field"><span>Delay uncertainty <small>How much could the update be off?</small></span><span class="input-wrap"><input name="uncertaintyMinutes" type="number" min="0" max="180" value="12" required /><span class="unit">± MIN</span></span></label>
               <label class="field"><span>Update received <small>Minutes since this delay was reported</small></span><span class="input-wrap"><input name="updateAgeMinutes" type="number" min="0" max="10080" value="8" required /><span class="unit">MIN AGO</span></span></label>
+              <label class="field"><span>Next train leaves <small>Optional fallback from your timetable</small></span><span class="input-wrap"><input name="alternativeTime" type="time" /><span class="input-icon">◷</span></span></label>
             </div>
             <div class="form-bottom">
               <p><span class="info-icon">i</span> Use a railway update you trust. Fog Mode will show when it may be too old to rely on.</p>
@@ -83,6 +84,7 @@
             <div class="metric"><span>Delay you can absorb</span><strong><b id="tolerance-value">—</b> min</strong></div>
             <div class="metric metric-buffer"><span>Buffer at reported delay</span><strong><b id="buffer-value">—</b> min</strong></div>
             <p class="method-note" id="method-note">—</p>
+            <p class="method-note" id="alternative-result" hidden></p>
           </aside>
         </section>
 

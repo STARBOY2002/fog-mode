@@ -10,6 +10,7 @@ document.querySelector("#example-button").addEventListener("click", () => {
   form.elements.reportedDelayMinutes.value = "18";
   form.elements.uncertaintyMinutes.value = "12";
   form.elements.updateAgeMinutes.value = "8";
+  form.elements.alternativeTime.value = "19:35";
   errorBox.hidden = true;
 });
 
@@ -56,6 +57,12 @@ function renderResult(data) {
   document.querySelector("#tolerance-value").textContent = data.delayToleranceMinutes;
   document.querySelector("#buffer-value").textContent = data.expectedBufferMinutes;
   document.querySelector("#method-note").textContent = data.method;
+  const alternative = document.querySelector("#alternative-result");
+  alternative.hidden = !data.alternative;
+  if (data.alternative) {
+    const next = data.alternative;
+    alternative.textContent = `Fallback at ${next.departureTime}: ${next.bufferAtReportedDelayMinutes} minutes of buffer at the reported delay, ${next.worstCaseBufferMinutes} minutes at the highest entered delay. Confirm the service before relying on it.`;
+  }
   document.querySelector("#scale-fill").style.width = `${data.chancePercent}%`;
   const dot = document.querySelector(".freshness-dot");
   dot.style.background = data.freshness === "fresh" ? "#a5ce81" : data.freshness === "aging" ? "#edbb6d" : "#e0826e";
