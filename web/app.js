@@ -2,6 +2,44 @@ const API_URL = window.FOG_MODE_API_URL;
 const form = document.querySelector("#risk-form");
 const errorBox = document.querySelector("#form-error");
 const resultPanel = document.querySelector("#results");
+const comparison = document.querySelector("#scenario-comparison");
+const saveStatus = document.querySelector("#save-status");
+const restoreButton = document.querySelector("#restore-journey");
+const journeyFields = ["arrivalTime", "departureTime", "transferMinutes", "reportedDelayMinutes", "uncertaintyMinutes", "updateAgeMinutes", "alternativeTime"];
+const presets = {
+  comfortable: ["18:15", "19:20", "12", "10", "5", "8", "20:00"],
+  tight: ["18:15", "18:55", "12", "18", "12", "8", "19:35"],
+  stale: ["18:15", "18:55", "12", "18", "12", "90", "19:35"],
+};
+function fillJourney(values) {
+  journeyFields.forEach((key, i) => { form.elements[key].value = values[i] ?? ""; });
+  resultPanel.hidden = true;
+  comparison.hidden = true;
+  errorBox.hidden = true;
+}
+document.querySelectorAll("[data-preset]").forEach(button => {
+  button.addEventListener("click", () => fillJourney(presets[button.dataset.preset]));
+});
+try { restoreButton.disabled = !localStorage.getItem("fog-mode-journey"); } catch (_) { /* Storage may be unavailable for file previews. */ }
+document.querySelector("#save-journey").addEventListener("click", () => {
+  try {
+    localStorage.setItem("fog-mode-journey", JSON.stringify(journeyFields.map(key => form.elements[key].value)));
+    restoreButton.disabled = false;
+    saveStatus.textContent = "Journey saved on this device.";
+  } catch (_) { saveStatus.textContent = "Browser storage is unavailable."; }
+});
+restoreButton.addEventListener("click", () => {
+  try {
+    const values = JSON.parse(localStorage.getItem("fog-mode-journey"));
+    if (!Array.isArray(values)) throw new Error();
+    fillJourney(values);
+    saveStatus.textContent = "Saved journey loaded.";
+  } catch (_) { saveStatus.textContent = "Could not load the saved journey."; }
+});
+form.addEventListener("input", () => { resultPanel.hidden = true; comparison.hidden = true; });
+if (location.protocol === "file:") {
+  document.querySelector(".top-meta").textContent = "Local preview · No AWS runtime";
+}
 
 document.querySelector("#example-button").addEventListener("click", () => {
   form.elements.arrivalTime.value = "18:15";
@@ -26,6 +64,10 @@ form.addEventListener("submit", async (event) => {
   const buttonText = form.querySelector(".analyze-button span:first-child");
   buttonText.textContent = "Checking your scenario…";
   try {
+    if (location.protocol === "file:") {
+      renderResult(calculatePreview(values));
+      return;
+    }
     const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
