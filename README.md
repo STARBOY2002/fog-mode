@@ -17,6 +17,8 @@ The AWS Free plan lists Lambda and API Gateway as supported services. Account el
 
 Winter Hacks explicitly accepts AWS SAM CLI running locally. Show the SAM API and the working application in the demo. No AWS account is needed for this route.
 
+For development while Docker is being set up, run `python dev_server.py` and open `http://127.0.0.1:3000`. This starts the same Python handler with a local web server. Use the SAM instructions below to demonstrate the AWS tool in the submission.
+
 Prerequisites: Python 3.13, AWS SAM CLI, Docker Desktop with WSL 2, and Git.
 
 From this folder, start the local API:
