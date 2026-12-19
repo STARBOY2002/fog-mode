@@ -42,7 +42,9 @@ def calculate_risk(payload: dict) -> dict:
     low_delay = max(0.0, delay - uncertainty)
     high_delay = delay + uncertainty
 
-    if uncertainty == 0:
+    if scheduled_gap < transfer:
+        probability = 0.0
+    elif uncertainty == 0:
         probability = 1.0 if delay <= delay_tolerance else 0.0
     else:
         probability = min(1.0, max(0.0, (delay_tolerance - low_delay) / (high_delay - low_delay)))
