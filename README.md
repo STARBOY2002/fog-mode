@@ -2,6 +2,8 @@
 
 Fog Mode helps a winter rail passenger reason about a connection when the first train is delayed. Enter the scheduled times, transfer time, reported delay, uncertainty and age of the update. The app explains the buffer, compares what-if scenarios and can show a later departure.
 
+The winter effects cover the entire viewport as you scroll. Use the header toggle to turn them off. Your preference is saved on this device when browser storage is available. Reduced-motion preferences stop the weather animations.
+
 ## Run with AWS SAM and Docker
 
 Install Python 3.13, AWS SAM CLI and Docker Desktop. On Windows, start Docker Desktop with WSL 2 available. No AWS account is needed for local SAM.
