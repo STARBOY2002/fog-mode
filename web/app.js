@@ -144,7 +144,14 @@ document.querySelector("#copy-summary").addEventListener("click", async () => {
   if (!latestResult || comparison.hidden) return;
   const r = latestResult;
   const station = form.elements.transferStation.value.trim();
-  const summary = `Fog Mode journey\n${station ? station + " · " : ""}Arrival ${form.elements.arrivalTime.value} · Connection ${form.elements.departureTime.value}\nReported delay ${form.elements.reportedDelayMinutes.value} min · Transfer ${r.transferMinutes} min\nScenario estimate ${r.chancePercent}% · Remaining buffer ${r.expectedBufferMinutes} min\n${r.nextAction}\nScenario estimate only. Confirm with the railway.`;
+  const summary = [
+    translateText("Fog Mode journey"),
+    (station ? station + " · " : "") + formatTranslation("Arrival {0} · Connection {1}", form.elements.arrivalTime.value, form.elements.departureTime.value),
+    formatTranslation("Reported delay {0} min · Transfer {1} min", form.elements.reportedDelayMinutes.value, r.transferMinutes),
+    formatTranslation("Scenario estimate {0}% · Remaining buffer {1} min", r.chancePercent, r.expectedBufferMinutes),
+    translateText(r.nextAction),
+    translateText("Scenario estimate only. Confirm with the railway.")
+  ].join("\n");
   try {
     await navigator.clipboard.writeText(summary);
     summaryFallback.hidden = true;

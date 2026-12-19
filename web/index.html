@@ -12,6 +12,8 @@
     <script src="preview.js" defer></script>
     <script src="rail-data.js" defer></script>
     <script src="rail-photos.js" defer></script>
+    <script src="i18n-data.js" defer></script>
+    <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
     <script src="explorer.js" defer></script>
   </head>
@@ -24,14 +26,21 @@
           <span>fog<span class="brand-light">mode</span></span>
         </a>
         <div class="top-meta"><span class="live-dot"></span> Winter travel planner <span class="meta-divider">·</span> India</div>
-        <div class="header-actions"><button class="weather-toggle" id="weather-toggle" type="button" aria-pressed="true">Winter effects: on</button><a class="top-link" href="#route-explorer">Explore routes <span aria-hidden="true">↗</span></a></div>
+        <div class="header-actions">
+          <label class="language-picker"><span>Language</span><select id="language-select" aria-label="Language" data-no-i18n>
+            <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="pa">ਪੰਜਾਬੀ</option>
+          </select></label>
+          <button class="weather-toggle" id="weather-toggle" type="button" aria-pressed="true">Winter effects: on</button><a class="top-link" href="#route-explorer">Explore routes <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
       <main id="top">
         <section class="hero">
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-icon">✳</span> WINTER CONNECTION PLANNER</div>
-            <h1>Make the<br /><em>connection</em><br />with confidence.</h1>
+            <h1><span id="hero-english">Make the<br /><em>connection</em><br />with confidence.</span><span id="hero-translated" hidden></span></h1>
             <p>Fog can turn a comfortable transfer into a close call. See your real buffer, test delay scenarios, and know what the estimate can’t tell you.</p>
             <div class="hero-foot"><span class="hero-rule"></span><span>Built for the uncertainty between two trains.</span></div>
           </div>
@@ -47,7 +56,7 @@
           <div class="explorer-heading"><div><h2 id="explorer-title">Explore rail corridors</h2><p>Browse planning examples, then choose a station to check a connection.</p></div><span class="atlas-badge">Curated atlas</span></div>
           <div class="atlas-filters">
             <label>Search routes <input id="route-search" type="search" placeholder="Delhi, Pune, NDLS…" /></label>
-            <label>Region <select id="route-region"><option value="">All regions</option><option>North</option><option>East</option><option>West</option><option>South</option><option>Central</option></select></label>
+            <label>Region <select id="route-region"><option value="">All regions</option><option value="North">North</option><option value="East">East</option><option value="West">West</option><option value="South">South</option><option value="Central">Central</option></select></label>
             <button type="button" id="favorites-filter" aria-pressed="false">★ Saved routes</button>
           </div>
           <p id="route-count" role="status" class="atlas-count"></p>

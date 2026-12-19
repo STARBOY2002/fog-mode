@@ -49,7 +49,9 @@ function renderRoutes() {
   const region = routeRegion.value;
   const matches = railCorridors.map(([name, area, path], id) => ({name, area, codes:path.split(" "), id}))
     .filter(r => (!region || r.area === region) && (!favoritesOnly || favoriteRoutes.has(r.id)) &&
-      (!query || [r.name, r.area, ...r.codes.map(c => stationLabel(c) + " " + railStations[c][1])].join(" ").toLowerCase().includes(query)));
+      (!query || [r.name, translateText(r.name), r.area, translateText(r.area),
+        ...r.codes.map(c => stationLabel(c) + " " + translateText(stationLabel(c)) + " " + railStations[c][1] + " " + translateText(railStations[c][1]))]
+        .join(" ").toLowerCase().includes(query)));
   routeList.replaceChildren();
   for (const route of matches.slice(0, routeLimit)) {
     const card = makeElement("article", undefined, "route-card");
@@ -106,7 +108,7 @@ moreRoutes.addEventListener("click", () => { routeLimit += 6; renderRoutes(); })
 function renderStations() {
   const query = stationSearch.value.trim().toLowerCase();
   const matches = Object.entries(railStations).filter(([code, [name, state]]) =>
-    (code + " " + name + " " + state).toLowerCase().includes(query)).sort((a,b) => a[1][0].localeCompare(b[1][0]));
+    (code + " " + name + " " + state + " " + translateText(name) + " " + translateText(state)).toLowerCase().includes(query)).sort((a,b) => a[1][0].localeCompare(b[1][0]));
   stationList.replaceChildren();
   for (const [code, [name, state]] of matches.slice(0, stationLimit)) {
     const button = makeElement("button", undefined, "station-tile");
@@ -136,6 +138,10 @@ document.querySelector("#reset-checklist").addEventListener("click", () => {
 });
 renderRoutes();
 renderStations();
+document.addEventListener("fog-language-change", () => {
+  renderRoutes();
+  renderStations();
+});
 const credits = document.querySelector("#photo-credit-list");
 for (const [code, photo] of Object.entries(railPhotos)) {
   const item = makeElement("li", stationLabel(code) + " · ");
