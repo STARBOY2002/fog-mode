@@ -1,0 +1,37 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Fog Mode local-first train connection risk planner
+
+Globals:
+  Function:
+    Timeout: 5
+    MemorySize: 128
+
+Resources:
+  FogModeApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: local
+      Cors:
+        AllowMethods: "'POST,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        AllowOrigin: "'*'"
+
+  ConnectionRiskFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.13
+      Events:
+        CalculateRisk:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FogModeApi
+            Path: /risk
+            Method: post
+
+Outputs:
+  RiskApi:
+    Description: Local API route used by the Fog Mode browser app
+    Value: !Sub "https://${FogModeApi}.execute-api.${AWS::Region}.amazonaws.com/local/risk"
