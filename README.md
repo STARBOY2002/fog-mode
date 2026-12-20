@@ -71,3 +71,12 @@ The [event rules](https://www.wemakedevs.org/aws/winter/rules) accept AWS open-s
 - [Mumbai CSMT railway station](https://commons.wikimedia.org/wiki/File:Mumbai_CSMT_railway_station.jpg) by Rajendra B. Aklekar and [Chennai Central Railway Station](https://commons.wikimedia.org/wiki/File:Chennai_Central_Railway_Station.jpg) by Ganesh Mohan T, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and displayed with cropping. These photos remain under their original license.
 
 OpenAI Codex assisted with planning, implementation and documentation.
+
+
+## Winter Hacks submission
+
+[Watch the 2:33 Fog Mode demo on YouTube](https://youtu.be/HGnXXFRjBHM). It shows the connection planner and the local AWS SAM API running with Docker. This project uses AWS SAM locally; it is not presented as a cloud deployment.
+
+See [SUBMISSION.md](SUBMISSION.md) for the project write-up, student background, tools, design decisions and limitations. The [Winter Hacks rules](https://www.wemakedevs.org/aws/winter/rules) require a public repository, a YouTube demo under three minutes, a short write-up and AWS use shown in the demo.
+
+The custom [YouTube thumbnail](Fog-Mode-YouTube-Thumbnail.jpg) uses the credited station photo below. The layout is documented in [make_youtube_thumbnail.ps1](make_youtube_thumbnail.ps1).
