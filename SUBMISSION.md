@@ -1,6 +1,6 @@
 # Fog Mode — Winter Hacks project write-up
 
-**Builder:** Abhi Naik  
+**Builder:** ABHISHEK NAIK  
 **Background:** Third-year engineering student studying Artificial Intelligence and Data Science; graduating in 2028  
 **Team:** Solo  
 **Demo:** [2:33 Fog Mode demo on YouTube](https://youtu.be/HGnXXFRjBHM)  
